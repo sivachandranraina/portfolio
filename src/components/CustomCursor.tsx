@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring, useMotionTemplate } from "framer-motion";
-import { Sparkles, ArrowUpRight } from "lucide-react";
+import { Zap, ArrowUpRight } from "lucide-react";
 
 type HoverType = "default" | "link" | "theme" | "arrow";
 
@@ -10,18 +10,16 @@ export default function CustomCursor() {
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
-  // Quick spring for the physical dot
   const springConfig = { damping: 30, stiffness: 400, mass: 0.5 };
   const dotX = useSpring(cursorX, springConfig);
   const dotY = useSpring(cursorY, springConfig);
 
-  // Slower spring for the glowing aura
   const auraConfig = { damping: 40, stiffness: 200, mass: 1 };
   const auraX = useSpring(cursorX, auraConfig);
   const auraY = useSpring(cursorY, auraConfig);
 
-  // Netflix Red ambient spotlight effect
-  const ambientGlow = useMotionTemplate`radial-gradient(400px circle at ${auraX}px ${auraY}px, rgba(229, 9, 20, 0.12), transparent 80%)`;
+  // Mjölnir Electric Cyan ambient spotlight effect
+  const ambientGlow = useMotionTemplate`radial-gradient(420px circle at ${auraX}px ${auraY}px, rgba(56, 189, 248, 0.14), transparent 80%)`;
 
   useEffect(() => {
     const moveCursor = (e: MouseEvent) => {
@@ -62,15 +60,15 @@ export default function CustomCursor() {
 
   return (
     <>
-      {/* Ambient Netflix Crimson Glow (follows mouse smoothly in background) */}
+      {/* Ambient Electric Storm Glow */}
       <motion.div
         className="pointer-events-none fixed inset-0 z-[1] hidden md:block"
         style={{ background: ambientGlow }}
       />
 
-      {/* Netflix Morphing Cursor */}
+      {/* Thor Lightning Morphing Cursor */}
       <motion.div
-        className="pointer-events-none fixed left-0 top-0 z-[10000] flex items-center justify-center overflow-hidden shadow-[0_0_20px_rgba(229,9,20,0.6)]"
+        className="pointer-events-none fixed left-0 top-0 z-[10000] flex items-center justify-center overflow-hidden shadow-[0_0_22px_rgba(56,189,248,0.75)]"
         style={{
           x: dotX,
           y: dotY,
@@ -81,8 +79,10 @@ export default function CustomCursor() {
           width: isHovering ? 48 : 12,
           height: isHovering ? 48 : 12,
           borderRadius: "50%",
-          backgroundColor: isHovering ? "#E50914" : "#E50914",
-          border: isHovering ? "2px solid rgba(255,255,255,0.9)" : "0px solid transparent",
+          backgroundColor: isHovering ? "#0284C7" : "#38BDF8",
+          border: isHovering
+            ? "2px solid rgba(224, 242, 254, 0.95)"
+            : "0px solid transparent",
         }}
         transition={{ type: "spring", stiffness: 400, damping: 25 }}
       >
@@ -91,7 +91,7 @@ export default function CustomCursor() {
           transition={{ duration: 0.2 }}
         >
           {hoverType === "theme" ? (
-            <Sparkles className="h-4 w-4 text-white" />
+            <Zap className="h-4 w-4 text-white fill-white/40" />
           ) : (
             <ArrowUpRight className="h-4 w-4 text-white" />
           )}

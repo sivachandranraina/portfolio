@@ -14,58 +14,59 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Award,
-  Sparkles,
+  Zap,
   ShieldCheck,
   Layers,
   ChevronLeft,
   ChevronRight,
+  Hammer,
 } from "lucide-react";
 
 const iconSkills = [
   {
-    rank: 1,
+    rune: "I",
     label: "Python",
     tagline: "GenAI + automation",
-    highlight: "Core Language",
-    seasons: "Primary Language",
+    highlight: "Core Weapon",
+    power: 96,
     icon: pythonIcon,
-    accent: "from-emerald-600/30 via-emerald-900/20 to-[#181818]",
+    accent: "from-[#38BDF8]/25 via-[#0284C7]/15 to-[#0E1626]",
   },
   {
-    rank: 2,
+    rune: "II",
     label: "Azure",
     tagline: "AI + cloud services",
     highlight: "Enterprise Cloud",
-    seasons: "OpenAI & AI Search",
+    power: 94,
     icon: azureIcon,
-    accent: "from-blue-600/30 via-indigo-900/20 to-[#181818]",
+    accent: "from-blue-600/30 via-indigo-900/20 to-[#0E1626]",
   },
   {
-    rank: 3,
+    rune: "III",
     label: "AWS",
     tagline: "AI + cloud services",
     highlight: "Cloud Native",
-    seasons: "Bedrock & Serverless",
+    power: 92,
     icon: awsIcon,
-    accent: "from-amber-500/30 via-orange-900/20 to-[#181818]",
+    accent: "from-[#F59E0B]/25 via-amber-900/15 to-[#0E1626]",
   },
   {
-    rank: 4,
+    rune: "IV",
     label: "Node",
     tagline: "APIs + realtime",
     highlight: "High Scale APIs",
-    seasons: "Scalable Microservices",
+    power: 90,
     icon: nodeIcon,
-    accent: "from-lime-500/30 via-emerald-900/20 to-[#181818]",
+    accent: "from-emerald-500/25 via-emerald-900/20 to-[#0E1626]",
   },
   {
-    rank: 5,
+    rune: "V",
     label: "LLM & SLM",
     tagline: "Agentic AI",
     highlight: "Multi-Agent RAG",
-    seasons: "RAG & Multi-Agent",
+    power: 95,
     icon: geminiIcon,
-    accent: "from-[#E50914]/35 via-rose-900/20 to-[#181818]",
+    accent: "from-[#DC2626]/30 via-[#991B1B]/20 to-[#0E1626]",
   },
 ];
 
@@ -74,51 +75,53 @@ const certifications = [
     id: "aws-genai-pro",
     rank: "01",
     title: "AWS Certified Generative AI Developer - Professional",
-    shortTitle: "Generative AI Developer (Pro)",
     studio: "Amazon Web Services",
-    rating: "PRO TIER",
-    badgeStatus: "Flagship Accolade",
-    accent: "from-amber-500/30 via-[#E50914]/25 to-[#141414]",
-    glow: "bg-amber-500/25",
-    synopsis:
-      "Validates advanced production mastery in architecting, securing, and scaling enterprise Generative AI systems, FM orchestration, and RAG pipelines on AWS.",
-    domains: ["Bedrock & Foundation Models", "Enterprise RAG", "Agentic Orchestration", "AI Security & Governance"],
+    rating: "ODINFORCE",
+    badgeStatus: "Flagship Relic",
+    accent: "from-[#F59E0B]/25 via-[#DC2626]/20 to-[#070B14]",
+    domains: [
+      "Bedrock & Foundation Models",
+      "Enterprise RAG",
+      "Agentic Orchestration",
+      "AI Security & Governance",
+    ],
     image: awsBadge,
   },
   {
     id: "azure-ai-associate",
     rank: "02",
     title: "Microsoft Certified Azure AI Engineer Associate",
-    shortTitle: "Azure AI Engineer Associate",
     studio: "Microsoft Azure",
-    rating: "ASSOCIATE",
-    badgeStatus: "Official Credential",
-    accent: "from-blue-600/35 via-indigo-900/25 to-[#141414]",
-    glow: "bg-blue-500/25",
-    synopsis:
-      "Demonstrates end-to-end engineering of cognitive services, Azure OpenAI deployments, vector search indexes, and production copilot solutions.",
-    domains: ["Azure OpenAI", "AI Search & Vector Indexing", "Cognitive Services", "NLP & Vision Pipelines"],
+    rating: "MJÖLNIR",
+    badgeStatus: "Official Relic",
+    accent: "from-[#38BDF8]/30 via-indigo-900/25 to-[#070B14]",
+    domains: [
+      "Azure OpenAI",
+      "AI Search & Vector Indexing",
+      "Cognitive Services",
+      "NLP & Vision Pipelines",
+    ],
     image: azureAssociateBadge,
   },
   {
     id: "azure-fundamentals",
     rank: "03",
     title: "Microsoft Certified Azure Fundamentals",
-    shortTitle: "Azure Cloud Fundamentals",
     studio: "Microsoft Azure",
-    rating: "FOUNDATION",
-    badgeStatus: "Official Credential",
-    accent: "from-cyan-500/30 via-blue-900/20 to-[#141414]",
-    glow: "bg-cyan-500/20",
-    synopsis:
-      "Core architectural foundation across cloud concepts, distributed infrastructure, identity governance, and cloud-native security models.",
-    domains: ["Cloud Architecture", "Core Infrastructure", "Identity & Governance", "Cost & Scale Management"],
+    rating: "URU STEEL",
+    badgeStatus: "Official Relic",
+    accent: "from-cyan-500/25 via-slate-800/30 to-[#070B14]",
+    domains: [
+      "Cloud Architecture",
+      "Core Infrastructure",
+      "Identity & Governance",
+      "Cost & Scale Management",
+    ],
     image: azureFundamentalsBadge,
   },
 ];
 
 const aiTools = [
-
   {
     name: "Claude Code",
     brand: "Anthropic",
@@ -126,7 +129,8 @@ const aiTools = [
     desc: "Terminal-native agentic refactoring & architecture design",
     logo: claudeLogo,
     type: "mark",
-  }, {
+  },
+  {
     name: "Codex",
     brand: "OpenAI",
     role: "Autonomous Coding",
@@ -183,7 +187,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative overflow-hidden bg-[#141414] py-20 md:py-28 border-t border-white/5"
+      className="relative overflow-hidden bg-[#070B14] py-20 md:py-28 border-t border-[#38BDF8]/15"
     >
       {/* Background Watermark */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -192,14 +196,14 @@ export default function Skills() {
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 1, ease: "easeOut" }}
           viewport={{ once: true }}
-          className="absolute -right-8 top-2 font-display text-[170px] md:text-[250px] uppercase tracking-[0.08em] text-white/[0.025] select-none"
+          className="absolute -right-8 top-4 font-display text-[120px] md:text-[200px] font-bold uppercase tracking-[0.1em] text-white/[0.025] select-none"
         >
-          TOP 10 STACK
+          NIDAVELLIR
         </motion.div>
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-6 md:px-12 space-y-16">
-        {/* ROW 1: TOP 5 IN CORE STACK TODAY */}
+      <div className="relative mx-auto w-full max-w-7xl px-6 md:px-12 space-y-20">
+        {/* ROW 1: WEAPONS OF NIDAVELLIR */}
         <div>
           <motion.div
             initial="hidden"
@@ -211,97 +215,91 @@ export default function Skills() {
             <div>
               <motion.div
                 variants={itemVariants}
-                className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em] text-[#E50914]"
+                className="flex items-center gap-2 font-tech text-xs font-bold uppercase tracking-[0.3em] text-[#F59E0B]"
               >
-                <span className="rounded-sm bg-[#E50914] px-1.5 pl-[0.85em] py-0.5 text-[10px] font-extrabold text-white">
-                  TOP 10
-                </span>
-                <span>Skillset &#x2022; Trending Now</span>
+                <Hammer className="h-3.5 w-3.5" />
+                <span>Forge of Nidavellir &#x2022; Core Arsenal</span>
               </motion.div>
               <motion.h2
                 variants={itemVariants}
-                className="mt-2 font-display text-3xl sm:text-4xl md:text-5xl uppercase tracking-wide text-white"
+                className="mt-2 font-display text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-wide text-white"
               >
-                Tools I use to ship polished experiences.
+                Weapons I wield to ship polished systems.
               </motion.h2>
             </div>
             <motion.p
               variants={itemVariants}
-              className="max-w-xl text-sm md:text-base text-[#b3b3b3]"
+              className="max-w-xl text-sm md:text-base text-[#94A3B8]"
             >
-              A mix of modern frameworks, tooling, and design systems that help
-              me move fast without sacrificing quality.
+              Tempered in Uru steel—cloud platforms, languages, and AI engines
+              forged for speed and enterprise resilience.
             </motion.p>
           </motion.div>
 
-          {/* Netflix Top 10 Ranked Cards */}
+          {/* Forged Uru Weapon Cards */}
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
             variants={containerVariants}
-            className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5"
+            className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5"
           >
             {iconSkills.map((skill) => (
               <motion.div
                 variants={itemVariants}
                 key={skill.label}
-                className="group relative flex items-end overflow-visible rounded-md pt-4 transition-transform duration-300 hover:z-20 hover:scale-105"
+                className="uru-panel group relative overflow-hidden rounded-xl p-5 transition-all duration-300 hover:-translate-y-1.5"
               >
-                {/* Giant Hollow Netflix Rank Number */}
-                <span className="netflix-top10-number -mr-5 text-[125px] sm:text-[140px] z-0 pointer-events-none">
-                  {skill.rank}
-                </span>
+                <div
+                  className={`absolute inset-0 bg-gradient-to-br ${skill.accent} opacity-75 transition-opacity group-hover:opacity-100`}
+                />
 
-                {/* Poster Card */}
-                <div className="relative z-10 flex-1 overflow-hidden rounded-md border border-white/10 bg-[#181818] p-4 shadow-[0_10px_25px_rgba(0,0,0,0.8)] transition-colors group-hover:border-[#E50914]">
-                  <div
-                    className={`
-                      absolute inset-0 bg-gradient-to-br ${skill.accent} opacity-75 transition-opacity group-hover:opacity-100
-                    `}
-                  />
+                {/* Top Rune + Uru Stamp */}
+                <div className="relative z-10 flex items-center justify-between">
+                  <span className="font-display text-sm font-bold tracking-widest text-[#F59E0B]">
+                    ᛟ {skill.rune}
+                  </span>
+                  <span className="rounded border border-[#38BDF8]/30 bg-[#070B14]/70 px-2 py-0.5 font-tech text-[10px] font-bold uppercase tracking-wider text-[#38BDF8]">
+                    URU
+                  </span>
+                </div>
 
-                  {/* S Mini Corner Badge */}
-                  <div className="relative z-10 flex items-center justify-between">
-                    <span className="font-display text-base font-bold text-[#E50914]">
-                      S
-                    </span>
-                    <span className="rounded bg-black/60 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
-                      HD
-                    </span>
-                  </div>
-
-                  {/* Skill Icon */}
-                  <div className="relative z-10 my-5 flex h-16 w-full items-center justify-center">
+                {/* Weapon Icon in Electric Halo */}
+                <div className="relative z-10 my-6 flex h-20 w-full items-center justify-center">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#38BDF8]/25 bg-[#070B14]/80 p-3 shadow-[0_0_20px_rgba(56,189,248,0.12)] transition-transform duration-300 group-hover:scale-110 group-hover:border-[#38BDF8]/60">
                     <img
                       src={skill.icon}
                       alt={`${skill.label} logo`}
-                      className="h-12 w-12 object-contain drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110"
+                      className="h-10 w-10 object-contain"
                     />
                   </div>
+                </div>
 
-                  {/* Card Footer Info */}
-                  <div className="relative z-10">
-                    <div className="text-lg font-bold text-white group-hover:text-[#E50914] transition-colors">
-                      {skill.label}
-                    </div>
-                    <div className="text-[11px] uppercase tracking-wider text-[#b3b3b3]">
-                      {skill.tagline}
-                    </div>
-
-                    <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-[11px]">
-                      <span className="font-bold text-[#46d369]">
-                        {skill.highlight}
-                      </span>
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-[#808080]">
-                        #{skill.rank}
-                      </span>
-                    </div>
+                {/* Weapon Details */}
+                <div className="relative z-10">
+                  <div className="font-display text-lg font-bold uppercase tracking-wide text-white group-hover:text-[#38BDF8] transition-colors">
+                    {skill.label}
+                  </div>
+                  <div className="mt-0.5 font-tech text-[11px] uppercase tracking-wider text-[#CBD5E1]">
+                    {skill.tagline}
                   </div>
 
-                  {/* Red Watch Progress Bar */}
-                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/10">
-                    <div className="h-full w-4/5 bg-[#E50914]" />
+                  {/* Lightning Charge Meter */}
+                  <div className="mt-4 space-y-1.5 border-t border-white/10 pt-3">
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="font-semibold text-[#4ADE80]">
+                        {skill.highlight}
+                      </span>
+                      <span className="font-tech font-bold text-[#38BDF8]">
+                        {skill.power}%
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#070B14]">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#0284C7] via-[#38BDF8] to-[#00E5FF] shadow-[0_0_10px_#38BDF8]"
+                        style={{ width: `${skill.power}%` }}
+                      />
+                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -309,7 +307,7 @@ export default function Skills() {
           </motion.div>
         </div>
 
-        {/* ROW 2: AI COCKPIT (NETFLIX ORIGINALS WIDESCREEN ROW) */}
+        {/* ROW 2: THE BIFROST COCKPIT (AI TOOLS) */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -321,24 +319,24 @@ export default function Skills() {
             <div>
               <motion.div
                 variants={itemVariants}
-                className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em] text-[#E50914]"
+                className="flex items-center gap-2 font-tech text-xs font-bold uppercase tracking-[0.3em] text-[#38BDF8]"
               >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>AI Tools &#x2022; Netflix Originals</span>
+                <Zap className="h-3.5 w-3.5" />
+                <span>AI Conduits &#x2022; Mjölnir Cockpit</span>
               </motion.div>
               <motion.h3
                 variants={itemVariants}
-                className="mt-1 font-display text-3xl md:text-4xl uppercase tracking-wide text-white"
+                className="mt-1 font-display text-3xl md:text-4xl font-bold uppercase tracking-wide text-white"
               >
                 My daily AI cockpit.
               </motion.h3>
             </div>
             <motion.p
               variants={itemVariants}
-              className="max-w-lg text-sm text-[#b3b3b3]"
+              className="max-w-lg text-sm text-[#94A3B8]"
             >
-              A compact toolkit for agentic workflows, coding acceleration, and
-              local inference experiments.
+              Autonomous coding conduits for architecture synthesis, terminal
+              refactoring, and rapid engineering velocity.
             </motion.p>
           </div>
 
@@ -347,58 +345,41 @@ export default function Skills() {
               <motion.div
                 variants={itemVariants}
                 key={tool.name}
-                className="group relative overflow-hidden rounded-md border border-white/10 bg-[#181818] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#E50914] hover:shadow-[0_14px_35px_rgba(229,9,20,0.2)]"
+                className="uru-panel group relative overflow-hidden rounded-xl transition-all duration-300 hover:-translate-y-1.5"
               >
-                {/* Widescreen Thumbnail Area */}
-                <div className="relative flex h-40 items-center justify-center bg-gradient-to-br from-[#262626] via-[#181818] to-black p-6">
-                  {/* Top-left S Series Tag */}
-                  <div className="absolute left-3 top-3 flex items-center gap-1.5">
-                    <span className="flex h-5 w-4 items-center justify-center bg-[#E50914] font-display text-xs font-bold text-white">
-                      S
-                    </span>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#b3b3b3]">
-                      COCKPIT
+                {/* Conduit Header */}
+                <div className="relative flex h-36 items-center justify-center border-b border-white/10 bg-gradient-to-br from-[#152136] via-[#0E1626] to-[#04070D] p-6">
+                  <div className="absolute left-3.5 top-3 flex items-center gap-1.5">
+                    <Zap className="h-3.5 w-3.5 text-[#38BDF8]" />
+                    <span className="font-tech text-[10px] font-bold uppercase tracking-widest text-[#CBD5E1]">
+                      CONDUIT 0{index + 1}
                     </span>
                   </div>
 
-                  {/* Episode Number */}
-                  <span className="
-                    absolute right-3 top-2 font-display text-4xl text-white/10 
-                    group-hover:text-[#E50914]/40 transition-colors
-                  ">
-                    E{index + 1}
+                  <span className="rounded border border-[#F59E0B]/35 bg-[#F59E0B]/10 px-2 py-0.5 font-tech text-[10px] font-bold uppercase text-[#F59E0B] absolute right-3.5 top-3">
+                    {tool.brand}
                   </span>
 
-                  {/* Logo */}
-                  <div className="flex h-20 w-20 items-center justify-center rounded-2xl border border-white/10 bg-black/60 p-4 shadow-lg transition-transform duration-300 group-hover:scale-110">
+                  <div className="mt-3 flex h-20 w-20 items-center justify-center rounded-2xl border border-[#38BDF8]/25 bg-[#070B14]/85 p-3.5 shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:border-[#38BDF8]/65">
                     <img
                       src={tool.logo}
                       alt={`${tool.brand} logo`}
-                      className={`h-12 w-12 object-contain ${tool.type === "invert" ? "invert" : ""
-                        }`}
+                      className={`h-11 w-11 object-contain ${
+                        tool.type === "invert" ? "invert" : ""
+                      }`}
                     />
-                  </div>
-
-                  {/* Bottom Progress Bar */}
-                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/10">
-                    <div className="h-full w-full bg-[#E50914] scale-x-75 origin-left transition-transform duration-300 group-hover:scale-x-100" />
                   </div>
                 </div>
 
                 {/* Metadata Body */}
                 <div className="p-5">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#46d369]">
-                      {tool.role}
-                    </span>
-                    <span className="rounded border border-white/25 px-1.5 py-0.2 text-[10px] font-semibold uppercase text-[#b3b3b3]">
-                      {tool.brand}
-                    </span>
-                  </div>
-                  <div className="mt-2 text-lg font-bold text-white group-hover:text-[#E50914] transition-colors">
+                  <span className="font-tech text-[11px] font-bold uppercase tracking-wider text-[#4ADE80]">
+                    {tool.role}
+                  </span>
+                  <div className="mt-1.5 font-display text-lg font-bold uppercase tracking-wide text-white group-hover:text-[#38BDF8] transition-colors">
                     {tool.name}
                   </div>
-                  <p className="mt-1 text-xs leading-relaxed text-[#a3a3a3]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#94A3B8]">
                     {tool.desc}
                   </p>
                 </div>
@@ -407,40 +388,38 @@ export default function Skills() {
           </div>
         </motion.div>
 
-        {/* ROW 3: CERTIFICATIONS (INTERACTIVE 3D FANNED COLLECTOR'S CARD DECK) */}
+        {/* ROW 3: VAULT OF ODIN (CERTIFICATIONS) */}
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
           variants={containerVariants}
-          className="space-y-8 pt-8"
+          className="space-y-8 pt-6"
         >
-          {/* Header + Deck Controls */}
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <motion.div
                 variants={itemVariants}
-                className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em] text-[#E50914]"
+                className="flex items-center gap-2 font-tech text-xs font-bold uppercase tracking-[0.3em] text-[#F59E0B]"
               >
                 <Award className="h-4 w-4" />
-                <span>Certifications &#x2022; Collector&apos;s Deck</span>
+                <span>Vault of Odin &#x2022; Asgardian Relics</span>
               </motion.div>
               <motion.h3
                 variants={itemVariants}
-                className="mt-1 font-display text-4xl sm:text-5xl uppercase tracking-wide text-white"
+                className="mt-1 font-display text-3xl sm:text-5xl font-bold uppercase tracking-wide text-white"
               >
                 Proof of the work.
               </motion.h3>
               <motion.p
                 variants={itemVariants}
-                className="mt-1 max-w-lg text-sm md:text-base text-[#b3b3b3]"
+                className="mt-1 max-w-lg text-sm md:text-base text-[#94A3B8]"
               >
-                Click or hover any card in the deck to bring it to the front, or
-                shuffle through official cloud &amp; AI milestones.
+                Select any relic in Odin&apos;s Vault to summon it forward, or
+                spread all official cloud &amp; AI certifications.
               </motion.p>
             </div>
 
-            {/* Deck Action Buttons */}
             <motion.div
               variants={itemVariants}
               className="flex flex-wrap items-center gap-2.5"
@@ -448,52 +427,49 @@ export default function Skills() {
               <button
                 type="button"
                 onClick={cyclePrev}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#181818] text-white transition hover:border-[#E50914] hover:bg-[#E50914]"
-                aria-label="Previous card in deck"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#0E1626] text-white transition hover:border-[#38BDF8] hover:bg-[#38BDF8] hover:text-[#04070D]"
+                aria-label="Previous relic"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={cycleNext}
-                className="inline-flex items-center gap-2 rounded-full bg-[#E50914] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_20px_rgba(229,9,20,0.4)] transition hover:bg-[#f6121d]"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#38BDF8] to-[#0284C7] px-5 py-2.5 font-tech text-xs font-bold uppercase tracking-wider text-[#04070D] shadow-[0_0_20px_rgba(56,189,248,0.45)] transition hover:brightness-110"
               >
                 <Layers className="h-3.5 w-3.5" />
-                <span>Deal Next Card</span>
+                <span>Summon Next Relic</span>
               </button>
               <button
                 type="button"
                 onClick={cycleNext}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#181818] text-white transition hover:border-[#E50914] hover:bg-[#E50914]"
-                aria-label="Next card in deck"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-[#0E1626] text-white transition hover:border-[#38BDF8] hover:bg-[#38BDF8] hover:text-[#04070D]"
+                aria-label="Next relic"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
               <button
                 type="button"
                 onClick={() => setIsSpread((prev) => !prev)}
-                className="rounded-full border border-white/20 bg-[#181818] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#b3b3b3] transition hover:border-white hover:text-white"
+                className="rounded-full border border-white/20 bg-[#0E1626] px-4 py-2.5 font-tech text-xs font-semibold uppercase tracking-wider text-[#CBD5E1] transition hover:border-[#38BDF8] hover:text-white"
               >
-                {isSpread ? "Fan Deck" : "Spread All"}
+                {isSpread ? "Vault Fan" : "Reveal All"}
               </button>
             </motion.div>
           </div>
 
-          {/* Fanned / Stacked Card Deck Stage */}
+          {/* Fanned / Spread Relic Stage */}
           <div className="relative mx-auto flex min-h-[540px] w-full items-center justify-center py-8">
-            {/* Ambient Stage Floor Glow */}
-            <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-80 w-[520px] rounded-full bg-[#E50914]/15 blur-[120px]" />
+            <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-80 w-[520px] rounded-full bg-[#38BDF8]/15 blur-[120px]" />
 
-            {/* Desktop Fanned Hand / Responsive Stack */}
             <div
-              className={`relative flex w-full items-center justify-center ${isSpread
-                ? "flex-col gap-6 lg:flex-row lg:gap-8"
-                : "flex-col gap-6 lg:block lg:h-[490px]"
-                }`}
+              className={`relative flex w-full items-center justify-center ${
+                isSpread
+                  ? "flex-col gap-6 lg:flex-row lg:gap-8"
+                  : "flex-col gap-6 lg:block lg:h-[490px]"
+              }`}
             >
               {certifications.map((cert, index) => {
-                // Compute relative position in the 3-card hand:
-                // offset 0 = Front Center, offset 1 = Right Wing, offset 2 = Left Wing
                 const offset =
                   (index - activeIndex + certifications.length) %
                   certifications.length;
@@ -501,7 +477,6 @@ export default function Skills() {
                 const isFront = offset === 0;
                 const isRightWing = offset === 1;
 
-                // Transform coordinates for Fanned Hand vs Spread mode
                 const fanX = isSpread
                   ? 0
                   : isFront
@@ -527,8 +502,14 @@ export default function Skills() {
                     onClick={() => setActiveIndex(index)}
                     initial={false}
                     animate={{
-                      x: typeof window !== "undefined" && window.innerWidth < 1024 ? 0 : fanX,
-                      y: typeof window !== "undefined" && window.innerWidth < 1024 ? 0 : fanY,
+                      x:
+                        typeof window !== "undefined" && window.innerWidth < 1024
+                          ? 0
+                          : fanX,
+                      y:
+                        typeof window !== "undefined" && window.innerWidth < 1024
+                          ? 0
+                          : fanY,
                       rotate:
                         typeof window !== "undefined" && window.innerWidth < 1024
                           ? 0
@@ -552,44 +533,43 @@ export default function Skills() {
                       damping: 24,
                     }}
                     style={{ zIndex }}
-                    className={`group relative w-full max-w-[360px] cursor-pointer select-none overflow-hidden rounded-2xl border p-6 transition-colors duration-300 ${!isSpread ? "lg:absolute lg:left-1/2 lg:-ml-[180px]" : ""
-                      } ${isFront
-                        ? "border-[#E50914] bg-[#1a1a1a] shadow-[0_30px_70px_rgba(0,0,0,0.95),0_0_35px_rgba(229,9,20,0.28)]"
-                        : "border-white/15 bg-[#141414]/95 opacity-85 hover:opacity-100 hover:border-white/35 shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
-                      }`}
+                    className={`group relative w-full max-w-[360px] cursor-pointer select-none overflow-hidden rounded-2xl border p-6 transition-colors duration-300 ${
+                      !isSpread ? "lg:absolute lg:left-1/2 lg:-ml-[180px]" : ""
+                    } ${
+                      isFront
+                        ? "border-[#38BDF8] bg-[#0E1626] shadow-[0_30px_70px_rgba(0,0,0,0.95),0_0_38px_rgba(56,189,248,0.28)]"
+                        : "border-white/15 bg-[#070B14]/95 opacity-85 hover:opacity-100 hover:border-[#38BDF8]/50 shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+                    }`}
                   >
-                    {/* Card Foil Gradient Background */}
                     <div
                       className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${cert.accent} opacity-90`}
                     />
 
-                    {/* Playing Card Top Corner Header */}
+                    {/* Top Relic Header */}
                     <div className="relative z-10 flex items-center justify-between border-b border-white/10 pb-3">
                       <div className="flex items-center gap-2">
-                        <span className="flex h-6 w-5 items-center justify-center rounded-sm bg-[#E50914] font-display text-sm font-bold text-white shadow">
-                          S
-                        </span>
-                        <span className="font-mono text-xs font-bold tracking-widest text-white/80">
-                          DECK #{cert.rank}
+                        <Zap className="h-4 w-4 text-[#38BDF8]" />
+                        <span className="font-tech text-xs font-bold tracking-widest text-white/85">
+                          RELIC #{cert.rank}
                         </span>
                       </div>
                       <span
-                        className={`rounded px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider ${isFront
-                          ? "bg-[#E50914] text-white"
-                          : "bg-white/10 text-[#b3b3b3]"
-                          }`}
+                        className={`rounded px-2 py-0.5 font-tech text-[10px] font-extrabold uppercase tracking-wider ${
+                          isFront
+                            ? "bg-[#38BDF8] text-[#04070D]"
+                            : "bg-white/10 text-[#CBD5E1]"
+                        }`}
                       >
                         {cert.rating}
                       </span>
                     </div>
 
-                    {/* Center Badge Artwork Pedestal */}
-                    <div className="relative z-10 my-5 flex h-48 w-full items-center justify-center rounded-xl border border-white/15 bg-black/60 p-5 shadow-inner backdrop-blur-md">
-                      {/* Corner collector ticks */}
-                      <span className="absolute left-2.5 top-2.5 h-2 w-2 border-l border-t border-[#E50914]" />
-                      <span className="absolute right-2.5 top-2.5 h-2 w-2 border-r border-t border-[#E50914]" />
-                      <span className="absolute bottom-2.5 left-2.5 h-2 w-2 border-b border-l border-[#E50914]" />
-                      <span className="absolute bottom-2.5 right-2.5 h-2 w-2 border-b border-r border-[#E50914]" />
+                    {/* Pedestal */}
+                    <div className="relative z-10 my-5 flex h-48 w-full items-center justify-center rounded-xl border border-[#38BDF8]/20 bg-[#04070D]/75 p-5 shadow-inner backdrop-blur-md">
+                      <span className="absolute left-2.5 top-2.5 h-2 w-2 border-l border-t border-[#F59E0B]" />
+                      <span className="absolute right-2.5 top-2.5 h-2 w-2 border-r border-t border-[#F59E0B]" />
+                      <span className="absolute bottom-2.5 left-2.5 h-2 w-2 border-b border-l border-[#F59E0B]" />
+                      <span className="absolute bottom-2.5 right-2.5 h-2 w-2 border-b border-r border-[#F59E0B]" />
 
                       <img
                         src={cert.image}
@@ -598,41 +578,32 @@ export default function Skills() {
                       />
                     </div>
 
-                    {/* Card Metadata & Capabilities */}
+                    {/* Metadata */}
                     <div className="relative z-10 space-y-3">
                       <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider">
-                        <span className="text-[#46d369] flex items-center gap-1">
+                        <span className="text-[#4ADE80] flex items-center gap-1">
                           <ShieldCheck className="h-3.5 w-3.5" />
                           {cert.studio}
                         </span>
-                        <span className="text-[#808080]">
+                        <span className="text-[#94A3B8]">
                           {cert.badgeStatus}
                         </span>
                       </div>
 
-                      <h4 className="font-display text-2xl uppercase leading-tight tracking-wide text-white group-hover:text-[#E50914] transition-colors">
+                      <h4 className="font-display text-xl font-bold uppercase leading-tight tracking-wide text-white group-hover:text-[#38BDF8] transition-colors">
                         {cert.title}
                       </h4>
 
-                      {/* Domain Pills */}
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {cert.domains.slice(0, 3).map((domain) => (
                           <span
                             key={domain}
-                            className="rounded border border-white/10 bg-black/50 px-2 py-0.5 text-[10px] font-medium text-[#d2d2d2]"
+                            className="rounded border border-white/10 bg-[#070B14]/75 px-2 py-0.5 text-[10px] font-medium text-[#CBD5E1]"
                           >
                             {domain}
                           </span>
                         ))}
                       </div>
-                    </div>
-
-                    {/* Bottom Red Active Card Indicator */}
-                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/10">
-                      <div
-                        className={`h-full bg-[#E50914] transition-all duration-300 ${isFront ? "w-full" : "w-1/3"
-                          }`}
-                      />
                     </div>
                   </motion.div>
                 );
@@ -640,17 +611,17 @@ export default function Skills() {
             </div>
           </div>
 
-          {/* Deck Position Indicator Dots */}
           <div className="flex items-center justify-center gap-3">
             {certifications.map((cert, idx) => (
               <button
                 key={cert.id}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`h-2 rounded-full transition-all ${activeIndex === idx
-                  ? "w-8 bg-[#E50914]"
-                  : "w-2 bg-white/25 hover:bg-white/50"
-                  }`}
+                className={`h-2 rounded-full transition-all ${
+                  activeIndex === idx
+                    ? "w-8 bg-[#38BDF8] shadow-[0_0_12px_#38BDF8]"
+                    : "w-2 bg-white/25 hover:bg-white/50"
+                }`}
                 aria-label={`Select ${cert.title}`}
               />
             ))}

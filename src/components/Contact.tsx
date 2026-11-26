@@ -3,48 +3,45 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Mail,
   MapPin,
-  Play,
+  Zap,
   ArrowUpRight,
-  Tv,
   Radio,
-  Sparkles,
   Check,
   Copy,
+  CloudLightning,
 } from "lucide-react";
 
-interface SocialChannel {
+interface BifrostBeacon {
   id: string;
-  channelNo: string;
+  beaconCode: string;
   name: string;
   handle: string;
-  category: string;
-  quality: string;
+  realmLabel: string;
+  tier: string;
   tagline: string;
   synopsis: string;
-  genres: string[];
+  domains: string[];
   href: string;
   accentGradient: string;
-  glowColor: string;
   badgeText: string;
   icon: React.ReactNode;
 }
 
-const socialChannels: SocialChannel[] = [
+const bifrostBeacons: BifrostBeacon[] = [
   {
     id: "linkedin",
-    channelNo: "CH 01",
+    beaconCode: "BEACON I",
     name: "LinkedIn",
     handle: "in/sivachandran-nkk",
-    category: "DOCUSERIES • CAREER & AI",
-    quality: "4K ULTRA HD",
-    tagline: "Professional updates",
+    realmLabel: "ASGARDIAN ARCHIVES • CAREER & AI",
+    tier: "ODINFORCE",
+    tagline: "Professional dispatches",
     synopsis:
-      "Go behind the architecture of enterprise GenAI builds, cloud migrations, and leadership milestones at Presidio and beyond.",
-    genres: ["Cloud Architecture", "Agentic AI", "Tech Leadership"],
+      "Explore enterprise GenAI architectures, cloud migrations, and leadership milestones forged at Presidio and beyond.",
+    domains: ["Cloud Architecture", "Agentic AI", "Tech Leadership"],
     href: "https://www.linkedin.com/in/sivachandran-nkk",
-    accentGradient: "from-[#0A66C2]/40 via-[#E50914]/20 to-[#141414]",
-    glowColor: "rgba(10, 102, 194, 0.35)",
-    badgeText: "Verified Profile",
+    accentGradient: "from-[#38BDF8]/35 via-[#0284C7]/20 to-[#070B14]",
+    badgeText: "Verified Realm",
     icon: (
       <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden>
         <path d="M20.45 20.45h-3.56v-5.59c0-1.33-.03-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95v5.69H9.33V9h3.42v1.56h.05c.48-.9 1.65-1.86 3.4-1.86 3.64 0 4.31 2.4 4.31 5.52v6.23zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45z" />
@@ -53,19 +50,18 @@ const socialChannels: SocialChannel[] = [
   },
   {
     id: "instagram",
-    channelNo: "CH 02",
+    beaconCode: "BEACON II",
     name: "Instagram",
     handle: "@sivachandranraina",
-    category: "ORIGINAL SPECIAL • LIFESTYLE",
-    quality: "DOLBY VISION",
-    tagline: "Visual stories",
+    realmLabel: "MIDGARD CHRONICLES • LIFESTYLE",
+    tier: "BIFROST",
+    tagline: "Visual chronicles",
     synopsis:
-      "Unscripted moments, travel frames, life in Chennai, and creative visual stories captured outside the terminal.",
-    genres: ["Visual Stories", "Behind The Scenes", "Daily Vibes"],
+      "Unscripted moments, travel frames, life in Chennai, and creative visual stories captured beyond the terminal.",
+    domains: ["Visual Stories", "Behind The Scenes", "Daily Vibes"],
     href: "https://instagram.com/sivachandranraina",
-    accentGradient: "from-pink-600/40 via-amber-500/20 to-[#141414]",
-    glowColor: "rgba(225, 48, 108, 0.35)",
-    badgeText: "4K Reels",
+    accentGradient: "from-[#DC2626]/35 via-[#F59E0B]/20 to-[#070B14]",
+    badgeText: "Active Portal",
     icon: (
       <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden>
         <path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm10 2H7a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm-5 3.3a4.7 4.7 0 1 1 0 9.4 4.7 4.7 0 0 1 0-9.4zm0 2a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4zm6.2-2.4a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0z" />
@@ -75,8 +71,8 @@ const socialChannels: SocialChannel[] = [
 ];
 
 export default function Contact() {
-  const [activeChannel, setActiveChannel] = useState<SocialChannel>(
-    socialChannels[0]
+  const [activeBeacon, setActiveBeacon] = useState<BifrostBeacon>(
+    bifrostBeacons[0]
   );
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -98,19 +94,19 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative z-10 overflow-hidden bg-[#141414] py-20 md:py-28 text-white border-t border-white/10"
+      className="relative z-10 overflow-hidden bg-[#070B14] py-20 md:py-28 text-white border-t border-[#38BDF8]/15"
     >
-      {/* Background Watermark & Crimson Glow */}
+      {/* Background Watermark & Bifrost Glow */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 h-[360px] w-[700px] rounded-full bg-[#E50914]/15 blur-[130px]" />
+        <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 h-[360px] w-[700px] rounded-full bg-[#38BDF8]/15 blur-[130px]" />
         <motion.div
           initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1.5 }}
-          className="absolute -right-8 top-6 font-display text-[150px] md:text-[240px] uppercase tracking-[0.08em] text-white/[0.025] select-none"
+          className="absolute -right-8 top-6 font-display text-[130px] md:text-[210px] font-bold uppercase tracking-[0.1em] text-white/[0.025] select-none"
         >
-          CONNECT
+          BIFROST
         </motion.div>
       </div>
 
@@ -121,42 +117,46 @@ export default function Contact() {
         variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
         className="relative z-10 mx-auto grid w-full max-w-7xl gap-12 px-6 md:px-12 lg:grid-cols-[1.05fr_0.95fr]"
       >
-        {/* Left: Netflix Co-Production Callout */}
+        {/* Left: Bifrost Summons */}
         <div className="space-y-7">
           <motion.div variants={fadeUp}>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em] text-[#E50914]">
-              <Tv className="h-3.5 w-3.5" />
-              <span>Connect &#x2022; Greenlight a Project</span>
+            <div className="flex items-center gap-2 font-tech text-xs font-bold uppercase tracking-[0.3em] text-[#38BDF8]">
+              <CloudLightning className="h-3.5 w-3.5" />
+              <span>The Bifrost &#x2022; Summon a Collaboration</span>
             </div>
-            <h2 className="mt-3 font-display text-5xl sm:text-6xl md:text-7xl uppercase leading-[0.95] tracking-wide text-white">
-              Let&apos;s build something{" "}
-              <span className="text-[#E50914]">thoughtful</span> together.
+            <h2 className="mt-3 font-display text-4xl sm:text-5xl md:text-6xl font-bold uppercase leading-[1.0] tracking-wide text-white">
+              Let&apos;s forge something{" "}
+              <span className="text-[#38BDF8] drop-shadow-[0_0_20px_rgba(56,189,248,0.35)]">
+                legendary
+              </span>{" "}
+              together.
             </h2>
           </motion.div>
 
           <motion.p
             variants={fadeUp}
-            className="max-w-xl text-base md:text-lg text-[#b3b3b3] leading-relaxed"
+            className="max-w-xl text-base md:text-lg text-[#CBD5E1] leading-relaxed"
           >
             I am always open to new projects, collaborations, or just a friendly
-            hello. Reach out on social or email and I will get back to you soon.
+            hello. Send a raven across the Bifrost via social or email and I
+            will respond swiftly.
           </motion.p>
 
           {/* Direct Contact Details */}
           <motion.div variants={fadeUp} className="grid gap-4 sm:grid-cols-2 pt-2">
-            <div className="group relative flex items-center justify-between gap-3 rounded-md border border-white/10 bg-[#181818] p-4 transition hover:border-[#E50914] hover:bg-[#202020]">
+            <div className="uru-panel group relative flex items-center justify-between gap-3 rounded-lg p-4 transition">
               <a
                 href="mailto:sivachandran94@gmail.com"
                 className="flex items-center gap-3.5 min-w-0 flex-1"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded bg-[#E50914]/15 text-[#E50914] transition group-hover:bg-[#E50914] group-hover:text-white">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-[#38BDF8]/15 text-[#38BDF8] transition group-hover:bg-[#38BDF8] group-hover:text-[#04070D]">
                   <Mail className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
-                  <span className="block text-[10px] font-bold uppercase tracking-[0.25em] text-[#808080]">
+                  <span className="block font-tech text-[10px] font-bold uppercase tracking-[0.25em] text-[#94A3B8]">
                     Direct Email
                   </span>
-                  <span className="mt-0.5 block truncate text-sm font-semibold text-white group-hover:text-[#E50914] transition-colors">
+                  <span className="mt-0.5 block truncate text-sm font-semibold text-white group-hover:text-[#38BDF8] transition-colors">
                     sivachandran94@gmail.com
                   </span>
                 </div>
@@ -164,25 +164,25 @@ export default function Contact() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-white/15 bg-black/40 text-[#b3b3b3] transition hover:border-white hover:text-white"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-white/15 bg-[#070B14]/70 text-[#CBD5E1] transition hover:border-[#38BDF8] hover:text-white"
                 title="Copy email address"
                 aria-label="Copy email address"
               >
                 {copiedEmail ? (
-                  <Check className="h-3.5 w-3.5 text-[#46d369]" />
+                  <Check className="h-3.5 w-3.5 text-[#4ADE80]" />
                 ) : (
                   <Copy className="h-3.5 w-3.5" />
                 )}
               </button>
             </div>
 
-            <div className="flex items-center gap-3.5 rounded-md border border-white/10 bg-[#181818] p-4">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded bg-white/10 text-white">
-                <MapPin className="h-5 w-5 text-[#E50914]" />
+            <div className="uru-panel flex items-center gap-3.5 rounded-lg p-4">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-[#DC2626]/15 text-[#DC2626]">
+                <MapPin className="h-5 w-5" />
               </div>
               <div>
-                <span className="block text-[10px] font-bold uppercase tracking-[0.25em] text-[#808080]">
-                  Studio Location
+                <span className="block font-tech text-[10px] font-bold uppercase tracking-[0.25em] text-[#94A3B8]">
+                  Home Realm
                 </span>
                 <span className="mt-0.5 block text-sm font-semibold text-white">
                   Chennai, India
@@ -191,224 +191,210 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          {/* Netflix Style Instant Email CTA Bar */}
+          {/* Instant Action Bar */}
           <motion.div variants={fadeUp} className="pt-2">
-            <p className="text-xs text-[#808080] mb-3">
-              Ready to start streaming a new collaboration? Launch an instant thread:
+            <p className="text-xs text-[#94A3B8] mb-3">
+              Ready to open the Bifrost for a new build? Launch an instant thread:
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href="mailto:sivachandran94@gmail.com"
-                className="inline-flex items-center gap-2.5 rounded bg-[#E50914] px-7 py-3.5 text-sm md:text-base font-bold uppercase tracking-wider text-white shadow-[0_0_25px_rgba(229,9,20,0.45)] transition hover:bg-[#f6121d]"
+                className="inline-flex items-center gap-2.5 rounded-md bg-gradient-to-r from-[#38BDF8] to-[#0284C7] px-7 py-3.5 font-tech text-sm md:text-base font-bold uppercase tracking-wider text-[#04070D] shadow-[0_0_25px_rgba(56,189,248,0.45)] transition hover:brightness-110"
               >
-                <Play className="h-4 w-4 fill-white" />
+                <Zap className="h-4 w-4 fill-[#04070D]" />
                 <span>Start Conversation</span>
               </a>
               <a
                 href="https://docs.google.com/document/d/1wkx85xMuEQz3rXIi7IvuAn5CQGIWPCZ1w7Ohe3w_JNY/edit?usp=sharing"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded border border-white/25 bg-[#181818] px-6 py-3.5 text-sm md:text-base font-semibold text-white transition hover:border-white hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-md border border-[#F59E0B]/40 bg-[#0E1626] px-6 py-3.5 font-tech text-sm md:text-base font-semibold text-[#F59E0B] transition hover:border-[#F59E0B] hover:bg-[#F59E0B]/15"
               >
-                <span>Download Full CV</span>
+                <span>Download CV Scroll</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
           </motion.div>
         </div>
 
-        {/* Right: Creative Netflix "Up Next / Live Channel Deck" Social Network */}
+        {/* Right: Bifrost Portal Console */}
         <motion.div variants={fadeUp} className="flex flex-col justify-center">
-          <div className="relative overflow-hidden rounded-xl border border-white/15 bg-[#181818] shadow-[0_25px_60px_rgba(0,0,0,0.9)]">
-            {/* Top Channel Switcher Bar (Remote Control Tabs) */}
-            <div className="flex items-center justify-between border-b border-white/10 bg-[#111111] px-5 py-3.5">
+          <div className="relative overflow-hidden rounded-xl border border-[#38BDF8]/30 bg-[#0E1626] shadow-[0_25px_60px_rgba(0,0,0,0.9)]">
+            {/* Prismatic Top Bifrost Trim */}
+            <div className="h-1 w-full bifrost-line" />
+
+            {/* Portal Header */}
+            <div className="flex items-center justify-between border-b border-white/10 bg-[#04070D] px-5 py-3.5">
               <div className="flex items-center gap-2">
                 <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E50914] opacity-75" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#E50914]" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#38BDF8] opacity-75" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#38BDF8]" />
                 </span>
-                <span className="text-[11px] font-bold uppercase tracking-[0.25em] text-white">
-                  Social Network &#x2022; Live Channels
+                <span className="font-tech text-[11px] font-bold uppercase tracking-[0.25em] text-white">
+                  Bifrost Portal &#x2022; Realm Beacons
                 </span>
               </div>
 
-              {/* Channel Selector Pills */}
               <div className="flex items-center gap-1.5">
-                {socialChannels.map((ch) => {
-                  const isActive = activeChannel.id === ch.id;
+                {bifrostBeacons.map((b) => {
+                  const isActive = activeBeacon.id === b.id;
                   return (
                     <button
-                      key={ch.id}
+                      key={b.id}
                       type="button"
-                      onClick={() => setActiveChannel(ch)}
-                      className={`rounded px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider transition ${isActive
-                        ? "bg-[#E50914] text-white shadow-[0_0_12px_rgba(229,9,20,0.6)]"
-                        : "bg-white/5 text-[#808080] hover:bg-white/10 hover:text-white"
-                        }`}
+                      onClick={() => setActiveBeacon(b)}
+                      className={`rounded px-2.5 py-1 font-tech text-[10px] font-extrabold uppercase tracking-wider transition ${
+                        isActive
+                          ? "bg-[#38BDF8] text-[#04070D] shadow-[0_0_12px_rgba(56,189,248,0.6)]"
+                          : "bg-white/5 text-[#94A3B8] hover:bg-white/10 hover:text-white"
+                      }`}
                     >
-                      {ch.channelNo}
+                      {b.beaconCode}
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* Active Channel Cinema Preview Screen */}
+            {/* Active Portal View */}
             <div className="relative min-h-[250px] overflow-hidden p-6 md:p-7">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={activeChannel.id}
+                  key={activeBeacon.id}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.28 }}
                   className="relative z-10"
                 >
-                  {/* Dynamic Ambient Backdrop */}
                   <div
-                    className={`pointer-events-none absolute -inset-8 -z-10 bg-gradient-to-br ${activeChannel.accentGradient} opacity-90 blur-xl`}
+                    className={`pointer-events-none absolute -inset-8 -z-10 bg-gradient-to-br ${activeBeacon.accentGradient} opacity-90 blur-xl`}
                   />
 
-                  {/* Top Metadata Strip */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="flex h-5 w-4 pr-[0.15em] items-center justify-center bg-[#E50914] font-display text-xs font-bold text-white">
-                        S
-                      </span>
-                      <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#d2d2d2]">
-                        {activeChannel.category}
+                      <Zap className="h-4 w-4 text-[#38BDF8]" />
+                      <span className="font-tech text-[10px] font-bold uppercase tracking-[0.25em] text-[#CBD5E1]">
+                        {activeBeacon.realmLabel}
                       </span>
                     </div>
-                    <span className="rounded border border-white/25 bg-black/50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#46d369]">
-                      {activeChannel.badgeText}
+                    <span className="rounded border border-[#4ADE80]/30 bg-[#070B14]/70 px-2 py-0.5 font-tech text-[10px] font-bold uppercase tracking-wider text-[#4ADE80]">
+                      {activeBeacon.badgeText}
                     </span>
                   </div>
 
-                  {/* Main Channel Title & Handle */}
                   <div className="mt-4 flex items-center gap-4">
-                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-black/60 text-white shadow-xl backdrop-blur-md">
-                      {activeChannel.icon}
+                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-[#38BDF8]/35 bg-[#070B14]/80 text-[#38BDF8] shadow-xl backdrop-blur-md">
+                      {activeBeacon.icon}
                     </div>
                     <div>
                       <div className="flex items-center gap-2.5">
-                        <h3 className="font-display text-4xl sm:text-5xl uppercase tracking-wide text-white leading-none">
-                          {activeChannel.name}
+                        <h3 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white leading-none">
+                          {activeBeacon.name}
                         </h3>
-                        <span className="rounded bg-white/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white/80">
-                          {activeChannel.quality}
+                        <span className="rounded bg-[#F59E0B]/15 border border-[#F59E0B]/35 px-2 py-0.5 font-tech text-[9px] font-bold uppercase tracking-wider text-[#F59E0B]">
+                          {activeBeacon.tier}
                         </span>
                       </div>
-                      <p className="mt-1 font-mono text-xs text-[#E50914]">
-                        {activeChannel.handle}
+                      <p className="mt-1.5 font-mono text-xs text-[#38BDF8]">
+                        {activeBeacon.handle}
                       </p>
                     </div>
                   </div>
 
-                  {/* Episode Synopsis */}
-                  <p className="mt-4 text-sm leading-relaxed text-[#d2d2d2]">
-                    {activeChannel.synopsis}
+                  <p className="mt-4 text-sm leading-relaxed text-[#CBD5E1]">
+                    {activeBeacon.synopsis}
                   </p>
 
-                  {/* Genre Pills */}
                   <div className="mt-4 flex flex-wrap items-center gap-2">
-                    {activeChannel.genres.map((genre) => (
+                    {activeBeacon.domains.map((domain) => (
                       <span
-                        key={genre}
-                        className="rounded-full border border-white/15 bg-black/40 px-3 py-1 text-[11px] font-medium text-[#e5e5e5]"
+                        key={domain}
+                        className="rounded-full border border-white/15 bg-[#070B14]/65 px-3 py-1 font-tech text-[11px] font-medium text-[#E2E8F0]"
                       >
-                        {genre}
+                        {domain}
                       </span>
                     ))}
                   </div>
 
-                  {/* Primary Action Bar inside Preview Screen */}
                   <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/10 pt-4">
                     <a
-                      href={activeChannel.href}
+                      href={activeBeacon.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2.5 rounded bg-white px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-black shadow-lg transition hover:bg-[#E50914] hover:text-white"
+                      className="inline-flex items-center gap-2.5 rounded-md bg-white px-5 py-2.5 font-tech text-xs font-extrabold uppercase tracking-wider text-[#04070D] shadow-lg transition hover:bg-[#38BDF8]"
                     >
-                      <Play className="h-3.5 w-3.5 fill-current" />
-                      <span>Watch on {activeChannel.name}</span>
+                      <Zap className="h-3.5 w-3.5 fill-current" />
+                      <span>Cross Bifrost to {activeBeacon.name}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
 
-                    {/* Animated Live Signal Indicator */}
-                    <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#b3b3b3]">
-                      <Radio className="h-3.5 w-3.5 text-[#46d369] animate-pulse" />
-                      <span>{activeChannel.tagline}</span>
+                    <div className="flex items-center gap-1.5 text-[11px] font-medium text-[#CBD5E1]">
+                      <Radio className="h-3.5 w-3.5 text-[#4ADE80] animate-pulse" />
+                      <span>{activeBeacon.tagline}</span>
                     </div>
                   </div>
                 </motion.div>
               </AnimatePresence>
             </div>
 
-            {/* Bottom Interactive Poster Dock ("Up Next Episodes") */}
-            <div className="border-t border-white/10 bg-[#121212] p-4">
+            {/* Bottom Beacon Selector */}
+            <div className="border-t border-white/10 bg-[#070B14] p-4">
               <div className="mb-2.5 flex items-center justify-between px-1">
-                <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-[#808080]">
-                  <Sparkles className="h-3 w-3 text-[#E50914]" />
-                  Select Channel to Preview or Open
+                <span className="flex items-center gap-1.5 font-tech text-[10px] font-bold uppercase tracking-[0.25em] text-[#94A3B8]">
+                  <Zap className="h-3 w-3 text-[#38BDF8]" />
+                  Select Beacon to Attune Portal
                 </span>
-                <span className="text-[10px] text-[#808080]">
-                  2 Active Streams
+                <span className="font-tech text-[10px] text-[#94A3B8]">
+                  2 Active Realms
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                {socialChannels.map((ch) => {
-                  const isSelected = activeChannel.id === ch.id;
+                {bifrostBeacons.map((b) => {
+                  const isSelected = activeBeacon.id === b.id;
                   return (
                     <div
-                      key={ch.id}
-                      onMouseEnter={() => setActiveChannel(ch)}
-                      onClick={() => setActiveChannel(ch)}
-                      className={`group/card relative flex items-center justify-between gap-3 rounded-lg border p-3.5 transition-all cursor-pointer ${isSelected
-                        ? "border-[#E50914] bg-[#1f1f1f] shadow-[0_0_20px_rgba(229,9,20,0.2)]"
-                        : "border-white/10 bg-[#161616] opacity-75 hover:opacity-100 hover:border-white/30"
-                        }`}
+                      key={b.id}
+                      onMouseEnter={() => setActiveBeacon(b)}
+                      onClick={() => setActiveBeacon(b)}
+                      className={`group/card relative flex items-center justify-between gap-3 rounded-lg border p-3.5 transition-all cursor-pointer ${
+                        isSelected
+                          ? "border-[#38BDF8] bg-[#152136] shadow-[0_0_20px_rgba(56,189,248,0.22)]"
+                          : "border-white/10 bg-[#0E1626] opacity-75 hover:opacity-100 hover:border-white/30"
+                      }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <div
-                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors ${isSelected
-                            ? "bg-[#E50914] text-white"
-                            : "bg-white/10 text-[#b3b3b3] group-hover/card:text-white"
-                            }`}
+                          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                            isSelected
+                              ? "bg-[#38BDF8] text-[#04070D]"
+                              : "bg-white/10 text-[#CBD5E1] group-hover/card:text-white"
+                          }`}
                         >
-                          {ch.icon}
+                          {b.icon}
                         </div>
                         <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-sm font-bold text-white truncate">
-                              {ch.name}
-                            </span>
-                          </div>
-                          <span className="block text-[10px] uppercase tracking-wider text-[#808080] truncate">
-                            {ch.tagline}
+                          <span className="block text-sm font-bold text-white truncate">
+                            {b.name}
+                          </span>
+                          <span className="block text-[10px] uppercase tracking-wider text-[#94A3B8] truncate">
+                            {b.tagline}
                           </span>
                         </div>
                       </div>
 
                       <a
-                        href={ch.href}
+                        href={b.href}
                         target="_blank"
                         rel="noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-black/50 text-white transition hover:border-[#E50914] hover:bg-[#E50914]"
-                        title={`Open ${ch.name}`}
-                        aria-label={`Open ${ch.name}`}
+                        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 bg-[#070B14]/70 text-white transition hover:border-[#38BDF8] hover:bg-[#38BDF8] hover:text-[#04070D]"
+                        title={`Open ${b.name}`}
+                        aria-label={`Open ${b.name}`}
                       >
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
-
-                      {/* Bottom Red Watch Progress Indicator */}
-                      <div className="absolute bottom-0 left-0 right-0 h-0.5 overflow-hidden rounded-b-lg bg-white/5">
-                        <div
-                          className={`h-full bg-[#E50914] transition-all duration-300 ${isSelected ? "w-full" : "w-0"
-                            }`}
-                        />
-                      </div>
                     </div>
                   );
                 })}

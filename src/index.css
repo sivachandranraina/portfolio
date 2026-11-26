@@ -15,44 +15,54 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #141414;
+  background: #070B14;
 }
 ::-webkit-scrollbar-thumb {
-  background: #E50914;
+  background: linear-gradient(180deg, #38BDF8, #0284C7);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff1e27;
+  background: #00E5FF;
 }
 
 html {
   font-family: "Inter", system-ui, sans-serif;
   scroll-behavior: smooth;
-  background-color: #141414;
+  background-color: #070B14;
   color: #ffffff;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #141414;
+  background-color: #070B14;
   color: #ffffff;
   overflow-x: hidden;
 }
 
-/* Netflix Top 10 hollow stroke numbers */
-.netflix-top10-number {
-  font-family: "Bebas Neue", sans-serif;
-  -webkit-text-stroke: 4px #595959;
-  color: #141414;
-  line-height: 0.8;
-  user-select: none;
-  transition: all 0.3s ease;
+/* Asgardian Uru Armor Card Glow */
+.uru-panel {
+  background: linear-gradient(145deg, rgba(21, 33, 54, 0.85), rgba(10, 15, 28, 0.95));
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
 }
 
-.group:hover .netflix-top10-number {
-  -webkit-text-stroke: 4px #E50914;
-  color: rgba(229, 9, 20, 0.15);
+.uru-panel:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.85), 0 0 32px rgba(56, 189, 248, 0.18);
+}
+
+/* Bifrost Prismatic Divider */
+.bifrost-line {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #DC2626 20%,
+    #F59E0B 40%,
+    #38BDF8 60%,
+    #818CF8 80%,
+    transparent
+  );
 }
 
 img {

@@ -5,42 +5,45 @@ export default {
   theme: {
     extend: {
       colors: {
-        netflix: {
-          red: "#E50914",
-          darkRed: "#B81D24",
-          black: "#141414",
-          deep: "#0B0B0B",
-          card: "#181818",
-          hover: "#232323",
-          gray: "#808080",
-          lightGray: "#B3B3B3",
-          match: "#46D369",
+        thor: {
+          storm: "#070B14",      // Deep Asgardian storm sky
+          deep: "#04070D",       // Void cosmos base
+          armor: "#0E1626",      // Uru chestplate / card surface
+          hover: "#152136",      // Brushed Uru steel
+          uru: "#94A3B8",        // Uru steel muted
+          silver: "#E2E8F0",     // Asgardian silver trim
+          lightning: "#38BDF8",  // Mjölnir electric cyan
+          arc: "#00E5FF",        // High-voltage plasma arc
+          cape: "#DC2626",       // Thor's royal crimson cape
+          darkCape: "#7F1D1D",   // Deep crimson shadow
+          gold: "#F59E0B",       // Odinforce / armor gold trim
+          worthy: "#4ADE80",     // Bifrost status emerald
         },
       },
       fontFamily: {
-        display: ["'Space Grotesk'", "'Bebas Neue'", "system-ui", "sans-serif"],
+        display: ["'Cinzel'", "'Space Grotesk'", "serif"],
+        tech: ["'Space Grotesk'", "system-ui", "sans-serif"],
         sans: ["'Inter'", "system-ui", "sans-serif"],
         body: ["'Inter'", "system-ui", "sans-serif"],
-        bebas: ["'Bebas Neue'"]
       },
       keyframes: {
-        aurora: {
-          "25%": { transform: "translateX(12%) translateY(-8px) scaleX(1.5)" },
-          "75%": { transform: "translateX(-12%) translateY(0) scaleX(1)" },
+        electricPulse: {
+          "0%, 100%": {
+            boxShadow: "0 0 15px rgba(56, 189, 248, 0.35), 0 0 35px rgba(0, 229, 255, 0.15)",
+          },
+          "50%": {
+            boxShadow: "0 0 28px rgba(56, 189, 248, 0.75), 0 0 60px rgba(0, 229, 255, 0.35)",
+          },
         },
-        auroraSlow: {
-          "25%": { transform: "translateX(-8%) translateY(6px) scaleX(0.5)" },
-          "75%": { transform: "translateX(8%) translateY(0) scaleX(1)" },
-        },
-        pulseGlow: {
-          "0%, 100%": { opacity: "0.4" },
-          "50%": { opacity: "0.8" },
+        bifrostShimmer: {
+          "0%": { backgroundPosition: "0% 50%" },
+          "50%": { backgroundPosition: "100% 50%" },
+          "100%": { backgroundPosition: "0% 50%" },
         },
       },
       animation: {
-        aurora: "aurora 4s ease-in-out infinite",
-        auroraSlow: "auroraSlow 6s ease-in-out infinite",
-        pulseGlow: "pulseGlow 3s ease-in-out infinite",
+        electricPulse: "electricPulse 2.6s ease-in-out infinite",
+        bifrostShimmer: "bifrostShimmer 6s ease infinite",
       },
     },
   },

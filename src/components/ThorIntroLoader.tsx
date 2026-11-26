@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Zap } from "lucide-react";
 
 // Import all critical portfolio assets so we can preload & verify they are fully downloaded
 import profileImage from "../assets/gemini-bg.png";
@@ -38,7 +39,7 @@ const CRITICAL_IMAGE_URLS = [
   antigravityLogo,
 ];
 
-interface NetflixIntroLoaderProps {
+interface ThorIntroLoaderProps {
   isOpen: boolean;
   onComplete: () => void;
 }
@@ -60,7 +61,7 @@ function preloadImage(src: string): Promise<void> {
       finish();
     } else {
       img.onload = finish;
-      img.onerror = () => resolve(); // never hang indefinitely if an asset fails
+      img.onerror = () => resolve();
     }
   });
 }
@@ -81,20 +82,18 @@ function waitForFonts(): Promise<void> {
   return Promise.resolve();
 }
 
-export default function NetflixIntroLoader({
+export default function ThorIntroLoader({
   isOpen,
   onComplete,
-}: NetflixIntroLoaderProps) {
+}: ThorIntroLoaderProps) {
   useEffect(() => {
     if (!isOpen) return;
 
     let cancelled = false;
 
     const loadAllAssets = async () => {
-      // Minimum 600ms display so cached reloads still transition smoothly without a harsh flash
-      const minDisplayDelay = new Promise<void>((res) => setTimeout(res, 600));
+      const minDisplayDelay = new Promise<void>((res) => setTimeout(res, 650));
 
-      // Wait for all bundled images (including CSS background images like Hero), fonts, and window load
       await Promise.all([
         minDisplayDelay,
         waitForWindowLoad(),
@@ -118,24 +117,36 @@ export default function NetflixIntroLoader({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          key="netflix-simple-loader"
+          key="thor-storm-loader"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.45, ease: "easeInOut" } }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#141414] select-none"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0A0E17] select-none overflow-hidden"
         >
-          {/* Center "S" Badge */}
+          {/* Ambient Storm Glow */}
+          <div className="pointer-events-none absolute h-80 w-80 rounded-full bg-[#38BDF8]/15 blur-[110px]" />
+          <div className="pointer-events-none absolute h-56 w-56 rounded-full bg-[#DC2626]/10 blur-[90px]" />
+
+          {/* Center Asgardian Mjölnir Crest */}
           <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
+            initial={{ scale: 0.88, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
-            className="flex flex-col items-center gap-8"
+            className="relative flex flex-col items-center gap-7"
           >
-            <div className="flex h-20 w-16 items-center justify-center rounded bg-[#E50914] font-display text-6xl font-bold leading-none text-white shadow-[0_0_35px_rgba(229,9,20,0.65)]">
-              S
+            <div className="relative flex h-24 w-20 items-center justify-center rounded-xl border border-[#38BDF8]/50 bg-gradient-to-b from-[#162033] via-[#0F1624] to-[#060911] shadow-[0_0_45px_rgba(56,189,248,0.45)]">
+              {/* Crimson Cape Accent Strip */}
+              <span className="absolute -bottom-1 left-3 right-3 h-1 rounded-full bg-gradient-to-r from-[#991B1B] via-[#DC2626] to-[#991B1B]" />
+              <Zap className="h-10 w-10 text-[#38BDF8] fill-[#38BDF8]/25 drop-shadow-[0_0_16px_rgba(0,212,255,0.9)] animate-pulse" />
             </div>
 
-            {/* Simple Loader Below the Badge */}
-            <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-white/15 border-t-[#E50914]" />
+            <div className="text-center">
+              <p className="font-display text-xs uppercase tracking-[0.42em] text-[#CBD5E1]">
+                Summoning the Bifrost
+              </p>
+            </div>
+
+            {/* Electric Spinner */}
+            <div className="h-8 w-8 animate-spin rounded-full border-[3px] border-[#38BDF8]/20 border-t-[#38BDF8] shadow-[0_0_15px_rgba(56,189,248,0.5)]" />
           </motion.div>
         </motion.div>
       )}

@@ -1,31 +1,31 @@
 import { motion } from "framer-motion";
-import { ArrowUpRight, Sparkles, Cpu, ShieldCheck, MapPin } from "lucide-react";
+import { ArrowUpRight, Zap, Cpu, ShieldCheck, MapPin, Hammer } from "lucide-react";
 import profileImage from "../assets/gemini-bg.png";
 
 const careerMetrics = [
   {
     value: "10+",
     unit: "YEARS",
-    label: "Shipping Production Code",
-    accent: "text-[#E50914]",
+    label: "Forging Production Systems",
+    accent: "text-[#38BDF8]",
   },
   {
     value: "03",
-    unit: "STUDIOS",
+    unit: "REALMS",
     label: "Presidio • Commutatus • Infofaces",
     accent: "text-white",
   },
   {
     value: "2AM",
     unit: "UPTIME",
-    label: "Traffic-Spike Battle Tested",
-    accent: "text-[#46d369]",
+    label: "Storm-Spike Battle Tested",
+    accent: "text-[#4ADE80]",
   },
   {
     value: "AI",
     unit: "NATIVE",
     label: "RAG, Copilots & Multi-Agent",
-    accent: "text-amber-400",
+    accent: "text-[#F59E0B]",
   },
 ];
 
@@ -50,20 +50,20 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden bg-[#141414] py-24 md:py-32 border-t border-white/5"
+      className="relative overflow-hidden bg-[#070B14] py-24 md:py-32 border-t border-[#38BDF8]/15"
     >
-      {/* Ambient Background Glows & Giant Watermark */}
+      {/* Ambient Storm Glows & Runic Watermark */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-24 top-1/4 h-96 w-96 rounded-full bg-[#E50914]/10 blur-[140px]" />
-        <div className="absolute -right-24 bottom-10 h-96 w-96 rounded-full bg-blue-600/10 blur-[140px]" />
+        <div className="absolute -left-24 top-1/4 h-96 w-96 rounded-full bg-[#38BDF8]/10 blur-[140px]" />
+        <div className="absolute -right-24 bottom-10 h-96 w-96 rounded-full bg-[#DC2626]/10 blur-[140px]" />
         <motion.div
-          initial={{ x: -100, opacity: 0 }}
+          initial={{ x: -80, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
           transition={{ duration: 1, ease: "easeOut" }}
           viewport={{ once: true }}
-          className="absolute -left-8 top-4 font-display text-[170px] md:text-[240px] uppercase tracking-[0.1em] text-white/[0.025] select-none"
+          className="absolute -left-6 top-6 font-display text-[130px] md:text-[210px] font-bold uppercase tracking-[0.12em] text-white/[0.025] select-none"
         >
-          STORYLINE
+          CODEX
         </motion.div>
       </div>
 
@@ -78,42 +78,42 @@ export default function About() {
         >
           <motion.div
             variants={fadeUp}
-            className="flex items-center gap-2.5 text-xs font-bold uppercase tracking-[0.3em] text-[#E50914]"
+            className="flex items-center gap-2.5 font-tech text-xs font-bold uppercase tracking-[0.3em] text-[#38BDF8]"
           >
-            <div className="flex pl-[3px] h-5 w-4 items-center justify-center rounded-sm bg-[#E50914] font-display text-xs font-bold text-white shadow-[0_0_12px_rgba(229,9,20,0.6)]">
-              S
-            </div>
-            <div>About &#x2022; The Builder&apos;s Dossier</div>
+            <Hammer className="h-4 w-4 text-[#F59E0B]" />
+            <span>The Asgardian Codex &#x2022; Builder&apos;s Lore</span>
           </motion.div>
 
           <motion.h2
             variants={fadeUp}
-            className="mt-3 font-display text-4xl sm:text-6xl md:text-7xl uppercase leading-[0.92] tracking-wide text-white"
+            className="mt-3 font-display text-3xl sm:text-5xl md:text-6xl font-bold uppercase leading-[1.02] tracking-wide text-white"
           >
-            A curious builder who turned{" "}
-            <span className="text-[#E50914]">cloud and AI</span> into a daily
-            playground.
+            A curious builder who forged{" "}
+            <span className="text-[#38BDF8] drop-shadow-[0_0_20px_rgba(56,189,248,0.35)]">
+              cloud &amp; AI
+            </span>{" "}
+            into a daily storm.
           </motion.h2>
 
           <motion.div
             variants={fadeUp}
-            className="flex flex-wrap items-center justify-end gap-2.5"
+            className="mt-5 flex flex-wrap items-center justify-end gap-2.5"
           >
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#181818] px-4 py-2 text-xs font-semibold text-[#e5e5e5]">
-              <MapPin className="h-3.5 w-3.5 text-[#E50914]" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0E1626] px-4 py-2 font-tech text-xs font-semibold text-[#E2E8F0]">
+              <MapPin className="h-3.5 w-3.5 text-[#DC2626]" />
               Chennai, India
             </span>
             <a
               href="#skills"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#181818] px-4 py-2 text-xs font-semibold text-white transition hover:border-[#E50914] hover:bg-[#E50914]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#38BDF8]/35 bg-[#0E1626] px-4 py-2 font-tech text-xs font-semibold text-white transition hover:border-[#38BDF8] hover:bg-[#38BDF8] hover:text-[#04070D]"
             >
-              <span>Agents &amp; GenAI + Cloud</span>
+              <span>Nidavellir Arsenal</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </motion.div>
         </motion.div>
 
-        {/* Netflix Documentary Bento Grid */}
+        {/* Asgardian Armor Grid */}
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -121,23 +121,23 @@ export default function About() {
           variants={containerVariants}
           className="grid gap-6 lg:grid-cols-12"
         >
-          {/* BENTO CARD 1: Origin Story (7 Cols) */}
+          {/* PANEL 1: Mjölnir Telemetry */}
           <motion.div
             variants={fadeUp}
-            className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#181818] p-7 sm:p-8 lg:col-span-5 flex flex-col justify-between"
+            className="uru-panel relative overflow-hidden rounded-2xl p-7 sm:p-8 lg:col-span-5 flex flex-col justify-between transition-all duration-300"
           >
-            <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#E50914]/20 blur-[70px]" />
+            <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[#38BDF8]/15 blur-[70px]" />
 
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#46d369]">
-                  &#x25CF; Architect Telemetry
+                <span className="font-tech text-[10px] font-bold uppercase tracking-[0.25em] text-[#4ADE80]">
+                  &#x25CF; Mjölnir Telemetry
                 </span>
-                <h3 className="mt-1 font-display text-2xl uppercase tracking-wider text-white">
-                  At a Glance
+                <h3 className="mt-1 font-display text-2xl font-bold uppercase tracking-wider text-white">
+                  Battle Stats
                 </h3>
               </div>
-              <span className="rounded border border-white/20 bg-black/50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-[#b3b3b3]">
+              <span className="rounded border border-[#F59E0B]/40 bg-[#F59E0B]/10 px-2.5 py-1 font-tech text-[10px] font-bold uppercase tracking-widest text-[#F59E0B]">
                 Associate Architect
               </span>
             </div>
@@ -146,43 +146,42 @@ export default function About() {
               {careerMetrics.map((m) => (
                 <div
                   key={m.label}
-                  className="rounded-xl border border-white/10 bg-[#121212] p-4 transition hover:border-white/25"
+                  className="rounded-xl border border-white/10 bg-[#070B14]/85 p-4 transition hover:border-[#38BDF8]/45"
                 >
                   <div className="flex items-baseline gap-1.5">
                     <span
-                      className={`font-display text-4xl sm:text-5xl leading-none ${m.accent}`}
+                      className={`font-display text-3xl sm:text-4xl font-extrabold leading-none ${m.accent}`}
                     >
                       {m.value}
                     </span>
-                    <span className="font-display text-sm tracking-widest text-[#808080]">
+                    <span className="font-tech text-[11px] font-bold tracking-widest text-[#94A3B8]">
                       {m.unit}
                     </span>
                   </div>
-                  <p className="mt-2 text-xs font-medium text-[#b3b3b3] leading-snug">
+                  <p className="mt-2 text-xs font-medium text-[#CBD5E1] leading-snug">
                     {m.label}
                   </p>
                 </div>
               ))}
             </div>
 
-            <div className="flex items-center justify-between border-t border-white/10 pt-4 text-xs text-[#808080]">
+            <div className="flex items-center justify-between border-t border-white/10 pt-4 text-xs text-[#94A3B8]">
               <span>Architect @ Presidio</span>
               <a
                 href="#work"
-                className="font-bold uppercase tracking-wider text-[#E50914] hover:underline flex items-center gap-1"
+                className="font-tech font-bold uppercase tracking-wider text-[#38BDF8] hover:underline flex items-center gap-1"
               >
-                <span>View Timeline</span>
+                <span>Explore Realms</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </motion.div>
 
-          {/* BENTO CARD 2: Career Telemetry Matrix (5 Cols) */}
+          {/* PANEL 2: Book I - Origin in Midgard */}
           <motion.div
             variants={fadeUp}
-            className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#181818] p-7 sm:p-9 lg:col-span-7 transition-all duration-300 hover:border-[#E50914]/60 hover:shadow-[0_20px_50px_rgba(229,9,20,0.12)]"
+            className="uru-panel group relative overflow-hidden rounded-2xl p-7 sm:p-9 lg:col-span-7 transition-all duration-300"
           >
-            {/* Subtle Portrait Backdrop Blend */}
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
               <img
                 src={profileImage}
@@ -190,49 +189,47 @@ export default function About() {
                 aria-hidden
                 className="h-full w-full object-cover object-right-top opacity-15 mix-blend-luminosity transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#181818] via-[#181818]/90 to-[#181818]/65" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0E1626] via-[#0E1626]/92 to-[#0E1626]/70" />
             </div>
 
-            {/* Giant Hollow Chapter Number */}
-            <span className="netflix-top10-number pointer-events-none absolute -right-2 -top-4 text-[140px] sm:text-[170px] opacity-40">
-              01
+            <span className="pointer-events-none absolute right-6 top-5 font-display text-6xl font-bold text-[#38BDF8]/10 select-none group-hover:text-[#38BDF8]/25 transition-colors">
+              ᚦ I
             </span>
 
             <div className="relative z-10 flex h-full flex-col justify-between space-y-6">
               <div>
-                <div className="inline-flex items-center gap-2 rounded bg-[#E50914]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#E50914]">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  <span>Act I &#x2022; Origin &amp; Enterprise Scale</span>
+                <div className="inline-flex items-center gap-2 rounded border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-3 py-1 font-tech text-[11px] font-bold uppercase tracking-[0.2em] text-[#38BDF8]">
+                  <Zap className="h-3.5 w-3.5" />
+                  <span>Book I &#x2022; Origin &amp; Enterprise Scale</span>
                 </div>
 
-                <h3 className="mt-4 font-display text-3xl sm:text-4xl uppercase tracking-wide text-white">
+                <h3 className="mt-4 font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">
                   From Front-End Builds to Enterprise GenAI Copilots
                 </h3>
 
-                <p className="mt-3 text-base sm:text-lg leading-relaxed text-[#d2d2d2]">
+                <p className="mt-3 text-base sm:text-lg leading-relaxed text-[#CBD5E1]">
                   My journey started with front‑end builds and quickly
                   snowballed into a love for{" "}
                   <span className="font-semibold text-white">
-                    Python, cloud platforms, and the magic of Generative AI
+                    Python, cloud platforms, and the thunder of Generative AI
                   </span>
-                  . At Presidio, Commutatus, and Infofaces, I got to ship real
-                  products - from GenAI copilots to analytics dashboards and
-                  enterprise portals that teams actually rely on every day.
+                  . At Presidio, Commutatus, and Infofaces, I shipped real
+                  products—from GenAI copilots to analytics dashboards and
+                  enterprise portals that teams rely on every day.
                 </p>
               </div>
 
-              {/* Actionable Company Links to Experience Section */}
               <div className="flex flex-wrap items-center gap-2 pt-2">
-                <span className="text-[11px] font-bold uppercase tracking-widest text-[#808080] mr-1">
-                  Production Studios:
+                <span className="font-tech text-[11px] font-bold uppercase tracking-widest text-[#94A3B8] mr-1">
+                  Forged Realms:
                 </span>
-                {["Presidio", "Commutatus", "Infofaces"].map((studio) => (
+                {["Presidio", "Commutatus", "Infofaces"].map((realm) => (
                   <a
-                    key={studio}
+                    key={realm}
                     href="#work"
-                    className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-black/50 px-3 py-1 text-xs font-semibold text-white transition hover:border-[#E50914] hover:bg-[#E50914]"
+                    className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-[#070B14]/80 px-3 py-1 font-tech text-xs font-semibold text-white transition hover:border-[#38BDF8] hover:bg-[#38BDF8] hover:text-[#04070D]"
                   >
-                    <span>{studio}</span>
+                    <span>{realm}</span>
                     <ArrowUpRight className="h-3 w-3 opacity-70" />
                   </a>
                 ))}
@@ -240,36 +237,36 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* BENTO CARD 3: The Cloud & AI Nexus (6 Cols) */}
+          {/* PANEL 3: Book II - Architecture & Resilience */}
           <motion.div
             variants={fadeUp}
-            className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#181818] p-7 sm:p-9 lg:col-span-6 transition-all duration-300 hover:border-[#E50914]/60 hover:shadow-[0_20px_50px_rgba(229,9,20,0.12)]"
+            className="uru-panel group relative overflow-hidden rounded-2xl p-7 sm:p-9 lg:col-span-6 transition-all duration-300"
           >
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-600/10 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#38BDF8]/10 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
-            <span className="netflix-top10-number pointer-events-none absolute -right-2 -top-4 text-[130px] sm:text-[155px] opacity-35">
-              02
+            <span className="pointer-events-none absolute right-6 top-5 font-display text-6xl font-bold text-[#38BDF8]/10 select-none group-hover:text-[#38BDF8]/25 transition-colors">
+              ᛟ II
             </span>
 
             <div className="relative z-10 flex h-full flex-col justify-between space-y-6">
               <div>
-                <div className="inline-flex items-center gap-2 rounded bg-blue-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-blue-400">
+                <div className="inline-flex items-center gap-2 rounded border border-[#38BDF8]/30 bg-[#38BDF8]/10 px-3 py-1 font-tech text-[11px] font-bold uppercase tracking-[0.2em] text-[#38BDF8]">
                   <Cpu className="h-3.5 w-3.5" />
-                  <span>Act II &#x2022; Architecture &amp; Resilience</span>
+                  <span>Book II &#x2022; Architecture &amp; Resilience</span>
                 </div>
 
-                <h3 className="mt-4 font-display text-3xl sm:text-4xl uppercase tracking-wide text-white">
+                <h3 className="mt-4 font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">
                   RAG Pipelines, Agentic AI &amp; 2 AM Reliability
                 </h3>
 
-                <p className="mt-3 text-base leading-relaxed text-[#d2d2d2]">
-                  These days, I happily live at the intersection of{" "}
+                <p className="mt-3 text-base leading-relaxed text-[#CBD5E1]">
+                  These days, I live at the intersection of{" "}
                   <span className="font-semibold text-white">
                     Azure + AWS, Node APIs, and modern web stacks
                   </span>
-                  . I&apos;m the person who loves wiring RAG pipelines, building
-                  agentic AI workflows, polishing UX details, and making sure a
-                  system behaves even when traffic spikes at 2 AM.
+                  . I love wiring RAG pipelines, building agentic AI workflows,
+                  polishing UX details, and ensuring systems hold steady when
+                  traffic strikes like lightning at 2 AM.
                 </p>
               </div>
 
@@ -279,7 +276,7 @@ export default function About() {
                     <a
                       key={item}
                       href="#skills"
-                      className="rounded-md border border-white/10 bg-[#121212] px-3 py-1.5 text-xs font-medium text-[#b3b3b3] transition hover:border-[#E50914] hover:text-white"
+                      className="rounded-md border border-white/10 bg-[#070B14] px-3 py-1.5 font-tech text-xs font-medium text-[#CBD5E1] transition hover:border-[#38BDF8] hover:text-[#38BDF8]"
                     >
                       {item}
                     </a>
@@ -289,45 +286,44 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* BENTO CARD 4: The Mission (6 Cols) */}
+          {/* PANEL 4: Book III - Oath of Asgard */}
           <motion.div
             variants={fadeUp}
-            className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#181818] p-7 sm:p-9 lg:col-span-6 transition-all duration-300 hover:border-[#E50914]/60 hover:shadow-[0_20px_50px_rgba(229,9,20,0.12)]"
+            className="uru-panel group relative overflow-hidden rounded-2xl p-7 sm:p-9 lg:col-span-6 transition-all duration-300"
           >
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#E50914]/15 via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#DC2626]/12 via-transparent to-transparent" />
 
-            <span className="netflix-top10-number pointer-events-none absolute -right-2 -top-4 text-[130px] sm:text-[155px] opacity-35">
-              03
+            <span className="pointer-events-none absolute right-6 top-5 font-display text-6xl font-bold text-[#F59E0B]/10 select-none group-hover:text-[#F59E0B]/25 transition-colors">
+              ᚱ III
             </span>
 
             <div className="relative z-10 flex h-full flex-col justify-between space-y-6">
               <div>
-                <div className="inline-flex items-center gap-2 rounded bg-[#46d369]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#46d369]">
+                <div className="inline-flex items-center gap-2 rounded border border-[#F59E0B]/35 bg-[#F59E0B]/10 px-3 py-1 font-tech text-[11px] font-bold uppercase tracking-[0.2em] text-[#F59E0B]">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  <span>Act III &#x2022; Product Philosophy</span>
+                  <span>Book III &#x2022; Product Philosophy</span>
                 </div>
 
-                <h3 className="mt-4 font-display text-3xl sm:text-4xl uppercase tracking-wide text-white">
+                <h3 className="mt-4 font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-white">
                   Turning Messy Problems into Fast, Friendly Products
                 </h3>
 
-                <p className="mt-3 text-base leading-relaxed text-[#d2d2d2]">
+                <p className="mt-3 text-base leading-relaxed text-[#CBD5E1]">
                   If there&apos;s a chance to turn a messy problem into a{" "}
                   <span className="font-semibold text-white">
                     clean, fast, friendly product
                   </span>
-                  , I&apos;m in - especially when the solution blends cloud
-                  scale with AI‑powered insight.
+                  , I&apos;m in—especially when the solution blends cloud scale
+                  with AI‑powered insight.
                 </p>
               </div>
 
-              {/* Actionable CTA Strip */}
               <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
                 <div className="flex flex-wrap gap-2">
                   {["Chennai, India", "Agents", "GenAI + Cloud"].map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-white/15 bg-black/50 px-3.5 py-1 text-xs font-semibold text-white"
+                      className="rounded-full border border-white/15 bg-[#070B14]/75 px-3.5 py-1 font-tech text-xs font-semibold text-white"
                     >
                       {tag}
                     </span>
@@ -336,7 +332,7 @@ export default function About() {
 
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-1.5 rounded bg-[#E50914] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_20px_rgba(229,9,20,0.4)] transition hover:bg-[#f6121d]"
+                  className="inline-flex items-center gap-1.5 rounded bg-gradient-to-r from-[#DC2626] to-[#991B1B] px-4 py-2 font-tech text-xs font-bold uppercase tracking-wider text-white shadow-[0_0_20px_rgba(220,38,38,0.45)] transition hover:brightness-110"
                 >
                   <span>Build Together</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
